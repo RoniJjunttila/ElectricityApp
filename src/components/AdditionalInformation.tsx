@@ -21,10 +21,7 @@ const AdditionalInformation = () => {
       {isSmallScreen ? (
         <div className="bg-[#020817] shadow-lg p-4 mb-4 w-[100%] border border-[#1e293b] rounded-xl">
           <p className="text-sm text-white">
-            Hinnat seuraavan päivän hinnat päivittyvät aina 14:05
-            <br />
-            <br />
-            1.9.2024 sähkön hinnan arvolisäprosentti muuttui 24% ={'>'} 25.5%. Muuttamalla
+            1.9.2024 sähkön hinnan arvolisäprosentti muuttui 24 prosentista 25.5 prosenttiin. Muuttamalla
             arvolisäveroprosenttia voit nähdä miten se vaikuttaa kuluvan vuoden hintoihin.
             <br />
             <br />
@@ -34,14 +31,11 @@ const AdditionalInformation = () => {
       ) : (
         <div className="bg-[#020817] shadow-lg p-4 mb-4 w-full border border-[#1e293b] rounded-xl">
           <p className="text-sm text-white">
-            Hinnat seuraavan päivän hinnat päivittyvät aina 14:05
-            <br />
-            <br />
-            1.9.2024 sähkön hinnan arvolisäprosentti muuttui 24% ={'>'} 25.5%. Muuttamalla
+            1.9.2024 sähkön hinnan arvolisäprosentti muuttui 24 prosentista 25.5 prosenttiin. Muuttamalla
             arvolisäveroprosenttia voit nähdä miten se vaikuttaa kuluvan vuoden hintoihin.
             <br />
             <br />
-            Käytetty data on haettu Nord Pooliista.
+            Käytetty data on haettu ensto:sta.
           </p>
         </div>
       )}
@@ -58,12 +52,10 @@ const AdditionalInformation = () => {
   return (
     <div className="bg-[#020817] shadow-lg p-4 mb-4 w-[100%] ml-6 border border-[#1e293b] rounded-xl">
       <p className="text-sm text-white">
-        Hinnat seuraavan päivän hinnat päivittyvät aina 14:05
-        <br></br><br></br>
-        14.9.2024 sähkön hinnan arvolisäprosentti muuttui 24% ={'>'} 25.5%. Muuttamalla
+        14.9.2024 sähkön hinnan arvolisäprosentti muuttui 24 prosentista 25.5 prosenttiin. Muuttamalla
         arvolisäveroprosenttia voit nähdä miten se vaikuttaa kuluvan vuoden
         hintoihin. <br></br><br></br>
-        Käytetty data on haettu Nord Pooliista.
+        Käytetty data on haettu ensto:sta.
       </p>
     </div>
   );
