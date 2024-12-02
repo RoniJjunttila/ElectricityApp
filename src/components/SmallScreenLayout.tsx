@@ -9,7 +9,6 @@ import React from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import RenderGeneralPriceData from "./RenderGeneralPriceData";
-import RenderPriceData from "./RenderPriceData";
 
 import { AlertCircle } from "lucide-react";
 
@@ -83,7 +82,6 @@ const SmallScreenLayout = ({
             </div>
             {selectedYear.map((year, yearIndex) => {
               const yearKey = year.toString();
-              const data = summary[yearKey];
 
               return (
                 <div key={yearIndex}>
