@@ -45,35 +45,6 @@ const RenderGeneralPriceData: React.FC<RenderGeneralPriceDataProps> = ({
       </>
       ) : (
         <>
-          <div className="relative z-30 flex flex-1 flex-col justify-start gap-1 text-left data-[active=true]:bg-muted/50 ">
-            <div className="items-start flex space-x-6">
-              <div className="grid gap-1.5 leading-none">
-                {selectedYear.map((year, yearIndex) => {
-                  const yearKey = year.toString();
-                  const data = summary[yearKey];
-                  const priceValue = data
-                    ? data[priceTitles[yearIndex] as keyof typeof data]
-                    : null;
-
-                  return (
-                    <p
-                      key={`${yearIndex}`}
-                      className="mt-1 text-sm text-left"
-                    >
-                      {priceValue !== null ? (
-                        <>
-                          {selectedYear.length > 1 ? <>{yearKey}: </> : null}
-                          <span>{priceValue} c/kWh</span>
-                        </>
-                      ) : (
-                        <span>No data available for {yearKey}</span>
-                      )}
-                    </p>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
         </>
       )}
     </>
