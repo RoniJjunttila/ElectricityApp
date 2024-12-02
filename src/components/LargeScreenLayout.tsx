@@ -105,7 +105,6 @@ const LargeScreenLayout = ({
                 <RenderGeneralPriceData
                   priceTitles={priceTitles}
                   summary={summary}
-                  selectedYear={selectedYear}
                   isSmallScreen={isSmallScreen}
                   year={title}
                   yearIndex={titleIndex}
