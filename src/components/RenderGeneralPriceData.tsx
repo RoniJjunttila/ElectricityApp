@@ -3,7 +3,6 @@ import React from "react";
 interface RenderGeneralPriceDataProps {
   priceTitles: string[];
   summary: Record<string, Record<string, number | null>>;
-  selectedYear: number[];
   isSmallScreen: boolean;
   year: number;
   yearIndex: number;
@@ -12,7 +11,6 @@ interface RenderGeneralPriceDataProps {
 const RenderGeneralPriceData: React.FC<RenderGeneralPriceDataProps> = ({
   priceTitles,
   summary,
-  selectedYear,
   isSmallScreen,
   year,
   yearIndex
