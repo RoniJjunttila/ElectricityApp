@@ -11,14 +11,9 @@ import { Label } from "@/components/ui/label";
 import RenderGeneralPriceData from "./RenderGeneralPriceData";
 import RenderPriceData from "./RenderPriceData";
 
-import { AlertCircle } from "lucide-react"
- 
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@/components/ui/alert"
+import { AlertCircle } from "lucide-react";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 type SummaryType = {
   [year: string]: {
@@ -72,7 +67,7 @@ const SmallScreenLayout = ({
   setSelectedDay,
   isSmallScreen,
   currentlySelectedDay,
-  showAlert
+  showAlert,
 }: SmallScreenLayoutProps) => {
   return (
     <>
@@ -86,33 +81,64 @@ const SmallScreenLayout = ({
                 </label>
               </div>
             </div>
-            {priceTitles.map((title, titleIndex) => (
-              <div key={titleIndex} className="flex-1 items-top flex flex-col">
-                <div className="relative z-30 flex flex-1 flex-col gap-1 border-t px-6 py-4 text-left">
-                  <div className="grid gap-1.5 leading-none">
-                    <div className="flex items-start">
-                      <CardDescription>
-                        <label className="text-sm font-small text-left">
-                          {title}
-                        </label>
-                      </CardDescription>
+            {selectedYear.map((year, yearIndex) => {
+              const yearKey = year.toString();
+              const data = summary[yearKey];
+
+              return (
+                <div key={yearIndex}>
+                  {priceTitles.map((title, titleIndex) => (
+                    <div
+                      key={titleIndex}
+                      className="flex-1 items-top flex flex-col"
+                    >
+                      <div className="relative z-30 flex flex-1 flex-col gap-1 border-t px-6 py-4 text-left">
+                        <div className="grid gap-1.5 leading-none">
+                          <div className="flex items-start">
+                            <CardDescription>
+                              <label className="text-sm font-small text-left">
+                                {title}
+                              </label>
+                            </CardDescription>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="relative z-30 flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-left even:border-l data-[active=true]:bg-muted/50">
+                        {selectedYear.map((year, yearIndex) => {
+                          const yearKey = year.toString();
+                          const data = summary[yearKey];
+                          const priceValue = data
+                            ? data[title as keyof typeof data]
+                            : null;
+
+                          return (
+                            <div
+                              key={`${titleIndex}-${yearIndex}`}
+                              className="grid gap-1.5 leading-none"
+                            >
+                              <p className="mt-1 text-sm text-left">
+                                {priceValue !== null ? (
+                                  <>
+                                    {selectedYear.length > 1 ? (
+                                      <span>{yearKey}: </span>
+                                    ) : null}
+                                    <span>{priceValue} c/kWh</span>
+                                  </>
+                                ) : (
+                                  <span>No data available for {yearKey}</span>
+                                )}
+                              </p>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
+                  ))}
                 </div>
-                <div className="relative z-30 flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-left even:border-l data-[active=true]:bg-muted/50">
-                  <RenderGeneralPriceData
-                    priceTitles={priceTitles}
-                    summary={summary}
-                    selectedYear={selectedYear}
-                    isSmallScreen={isSmallScreen}
-                    year={selectedYear[titleIndex]}
-                    yearIndex={titleIndex}
-                  />
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </CardHeader>
-  
+
           <CardContent className="w-full">
             <div className="flex flex-col">
               <RenderPriceData
@@ -121,9 +147,9 @@ const SmallScreenLayout = ({
                 isSmallScreen={isSmallScreen}
               />
             </div>
-  
+
             <CardHeader className="flex flex-col items-stretch space-y-0 border-b p-0" />
-  
+
             {selectableDays.map((day, index) => (
               <div key={index} className="flex space-x-2">
                 <button
@@ -139,7 +165,7 @@ const SmallScreenLayout = ({
             <div className="mt-4 w-[100%]">
               {showAlert && <AlertDestructive />}
             </div>
-  
+
             <div className="flex flex-col space-y-4">
               <div className="grid w-full max-w items-center">
                 <Label
@@ -182,11 +208,9 @@ const SmallScreenLayout = ({
       </div>
     </>
   );
-  
 };
 
 export default SmallScreenLayout;
-
 
 export function AlertDestructive() {
   return (
@@ -197,5 +221,5 @@ export function AlertDestructive() {
         Huomisen hinta tiedot julkaistaan 14:05
       </AlertDescription>
     </Alert>
-  )
+  );
 }
