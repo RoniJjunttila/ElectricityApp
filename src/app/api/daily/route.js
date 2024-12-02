@@ -23,7 +23,7 @@ async function connectMongo() {
 }
 
 export async function GET() {
-    const oneDayInMs = 24 * 60 * 60 * 1000;
+    
     const now = new Date();
     const hours = now.getHours();
     const minutes = now.getMinutes();
