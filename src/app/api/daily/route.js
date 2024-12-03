@@ -28,7 +28,7 @@ export async function GET() {
     const hours = now.getHours();
     const minutes = now.getMinutes();
     
-    const shouldUpdateCache = (hours === 0 && minutes === 1) || (hours === 14 && minutes === 6);
+    const shouldUpdateCache = (hours === 0 && minutes === 2) || (hours === 14 && minutes === 6);
 
     if (cache.data && cache.lastFetch && !shouldUpdateCache) {
         console.log("Serving from cache.");
