@@ -22,16 +22,29 @@ async function connectMongo() {
     }
 }
 
+function shouldUpdateCache(lastFetch) {
+    const now = new Date();
+    const requiredTimes = [
+        new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 1), // 00:01 today
+        new Date(now.getFullYear(), now.getMonth(), now.getDate(), 14, 6) // 14:06 today
+    ];
+    
+    if (lastFetch) {
+        for (const time of requiredTimes) {
+            const timeDifference = Math.abs(lastFetch - time);
+            if (timeDifference < 60 * 1000) { // within 1 minute
+                return false; // Cache is fresh
+            }
+        }
+    }
+    return true; 
+}
+
 export async function GET() {
     
     const now = new Date();
-    const hours = now.getHours();
-    const minutes = now.getMinutes();
     
-    const shouldUpdateCache = (hours === 0 && minutes === 1) || (hours === 14 && minutes === 6);
-
-    if (cache.data && cache.lastFetch && !shouldUpdateCache) {
-        console.log("Serving from cache.");
+    if (cache.data && cache.lastFetch && !shouldUpdateCache(cache.lastFetch)) {
         return NextResponse.json(cache.data);
     } 
 
