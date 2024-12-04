@@ -8,6 +8,8 @@ const cache = {
     lastFetch: null
 }
 
+export const dynamic = "force-dynamic";
+
 async function connectMongo() {
     if (mongoose.connection.readyState === 1) {
         console.log("MongoDB already connected.");
