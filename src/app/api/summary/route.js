@@ -32,8 +32,8 @@ function shouldUpdateCache(lastFetch) {
     if (lastFetch) {
         for (const time of requiredTimes) {
             const timeDifference = Math.abs(lastFetch - time);
-            if (timeDifference < 60 * 1000) { // within 1 minute
-                return false; // Cache is fresh
+            if (timeDifference < 60 * 1000) {
+                return false; 
             }
         }
     }
@@ -45,7 +45,7 @@ export async function GET() {
     const now = new Date();
     
     if (cache.data && cache.lastFetch && !shouldUpdateCache(cache.lastFetch)) {
-        return NextResponse.json(cache.data);
+        /* return NextResponse.json(cache.data); */
     } 
 
     await connectMongo();
