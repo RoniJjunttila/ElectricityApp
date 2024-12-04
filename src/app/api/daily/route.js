@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 import DataPrices from '../../models/mongoSchema'; 
 import { NextResponse } from 'next/server';
 const mongoURL = `mongodb+srv://${process.env.MONGO_USERNAME}:${process.env.MONGO_PASSWORD}@data.pgkic.mongodb.net/electricity_data?retryWrites=true&w=majority&appName=data`;
-
+ 
 const cache = {
     data: null,
     lastFetch: null
@@ -45,7 +45,7 @@ export async function GET() {
     const now = new Date();
     
     if (cache.data && cache.lastFetch && !shouldUpdateCache(cache.lastFetch)) {
-        /* return NextResponse.json(cache.data); */
+         return NextResponse.json(cache.data);
     } 
 
     await connectMongo();
