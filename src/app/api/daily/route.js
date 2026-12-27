@@ -16,6 +16,9 @@ async function connectMongo() {
         return;
     }
     try {
+     console.log("Mongo URL username exists:", process.env.MONGO_USERNAME);
+console.log("Mongo URL password exists:", process.env.MONGO_PASSWORD);
+console.log("Mongo readyState:", mongoose.connection.readyState);
         await mongoose.connect(mongoURL);
         console.log("MongoDB connected successfully.");
     } catch (error) {
