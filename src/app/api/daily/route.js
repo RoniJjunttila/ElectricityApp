@@ -68,6 +68,12 @@ export async function GET() {
         return NextResponse.json(prices);
     } catch (error) {
         console.error('Data fetch error:', error);
-        return NextResponse.json({ error: 'Failed to fetch data' });
+         return NextResponse.json(
+        {
+            error: 'Failed to fetch data',
+            details: error.message
+        },
+        { status: 500 }
+    );
     }
 }
