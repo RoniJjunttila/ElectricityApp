@@ -11,19 +11,29 @@ const cache = {
 export const dynamic = "force-dynamic";
 
 async function connectMongo() {
-    if (mongoose.connection.readyState === 1) {
-        console.log("MongoDB already connected.");
-        return;
-    }
     try {
-     console.log("Mongo URL username exists:", process.env.MONGO_USERNAME);
-console.log("Mongo URL password exists:", process.env.MONGO_PASSWORD);
-console.log("Mongo readyState:", mongoose.connection.readyState);
-        await mongoose.connect(mongoURL);
-        console.log("MongoDB connected successfully.");
+        console.log("Mongo readyState:", mongoose.connection.readyState);
+
+        if (mongoose.connection.readyState === 1) {
+            console.log("MongoDB already connected.");
+            return;
+        }
+
+        console.log("Username exists:", !!process.env.MONGO_USERNAME);
+        console.log("Password exists:", !!process.env.MONGO_PASSWORD);
+
+        console.log("Attempting MongoDB connection...");
+
+        await mongoose.connect(mongoURL, {
+            serverSelectionTimeoutMS: 15000
+        });
+
+        console.log("MongoDB connected successfully!");
+        console.log("Mongo readyState:", mongoose.connection.readyState);
+
     } catch (error) {
-        console.error('MongoDB connection error:', error);
-        return NextResponse.json({ error: 'Database connection error' });
+        console.error("ACTUAL MONGODB CONNECTION ERROR:", error);
+        throw error;
     }
 }
 
@@ -46,37 +56,34 @@ function shouldUpdateCache(lastFetch) {
 }
 
 export async function GET() {
-    
     const now = new Date();
-    
-    if (cache.data && cache.lastFetch && !shouldUpdateCache(cache.lastFetch)) {
-         return NextResponse.json(cache.data);
-    } 
 
-    await connectMongo();
+    if (cache.data && cache.lastFetch && !shouldUpdateCache(cache.lastFetch)) {
+        return NextResponse.json(cache.data);
+    }
 
     try {
+        await connectMongo();
+
         console.log("Fetching data from MongoDB...");
-        const prices = await DataPrices.find(); 
+
+        const prices = await DataPrices.find();
 
         if (!prices || prices.length === 0) {
-            console.log("No data found in MongoDB.");
             return NextResponse.json({ error: 'No data found' });
         }
-        
+
         cache.data = prices;
         cache.lastFetch = now;
 
-        console.log("Data fetched successfully.");
         return NextResponse.json(prices);
+
     } catch (error) {
-        console.error('Data fetch error:', error);
-         return NextResponse.json(
-        {
+        console.error("API ERROR:", error);
+
+        return NextResponse.json({
             error: 'Failed to fetch data',
             details: error.message
-        },
-        { status: 500 }
-    );
+        }, { status: 500 });
     }
 }
